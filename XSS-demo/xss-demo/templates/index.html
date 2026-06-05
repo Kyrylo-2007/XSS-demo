@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>XSS Demo</h1>
+
+<div class="card">
+    <a href="{{ url_for('comments') }}">Vulnerable comments page</a>
+</div>
+
+<div class="card">
+    <a href="{{ url_for('comments_safe') }}">Safe comments page</a>
+</div>
+
+<div class="card">
+    <a href="{{ url_for('clear_comments') }}">Clear all comments</a>
+</div>
+{% endblock %}

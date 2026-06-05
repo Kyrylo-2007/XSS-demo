@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Safe Version</h1>
+<p>This page escapes user input and reduces XSS risk.</p>
+
+<form method="POST">
+    <input type="text" name="content" placeholder="Write a comment" required>
+    <button type="submit">Post</button>
+</form>
+
+<hr>
+
+<h2>All comments</h2>
+{% for comment in comments %}
+    <div class="comment">
+        <!-- Safe output -->
+        {{ comment["content"] }}
+    </div>
+{% endfor %}
+
+<p><a href="{{ url_for('index') }}">Back home</a></p>
+{% endblock %}
